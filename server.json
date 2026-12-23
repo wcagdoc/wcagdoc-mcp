@@ -1,0 +1,107 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.wcagdoc/wcagdoc",
+  "title": "WCAGDoc Studio MCP Server",
+  "description": "Verified PDF/UA-1, WCAG 2.2 AA, ADA & BFSG PDF remediation & Free X-Ray with volatile-RAM ZDR.",
+  "version": "3.7.1",
+  "websiteUrl": "https://wcagdoc.com",
+  "repository": {
+    "url": "https://github.com/Re-Min/wcagdoc-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://wcagdoc.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "WCAGDoc Studio Bearer API key. Use 'Bearer p4a_live_...' for production page credits or 'Bearer p4a_test_...' for zero-credit CI and AI agent sandbox testing.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {wcagdoc_api_key}",
+          "variables": {
+            "wcagdoc_api_key": {
+              "description": "WCAGDoc Studio API key (p4a_live_... for production page credits or p4a_test_... for zero-credit CI and AI agent sandbox testing).",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "com.wcagdoc/wcagdoc": {
+      "license": "MIT",
+      "zeroAgpl": true,
+      "dataResidency": "Cloudflare Global Edge (TLS 1.3) + US-West Volatile RAM (tmpfs, 0 Bytes stored, <=30m cryptographic shred); Self-Hosted Customer-VPC Docker available for strict domestic or EU/UK-only residency",
+      "crossBorderResidencyPolicy": "Hosted Cloud is scoped for public and non-restricted documents; Customer bears sole responsibility for cross-border transfer and data-residency compliance (GDPR Art. 28 DPA includes EU SCCs & UK IDTA fallback).",
+      "zeroDataRetention": true,
+      "shredReceiptVersion": "p4a-zdr-shred-v1",
+      "shredReceiptAlgorithm": "HMAC-SHA256",
+      "outboundWebhooksEnabled": false,
+      "track2HumanAttestationForbidden": true,
+      "track2PolicyNote": "MCP tools exclusively generate Track 1 Machine-Verified Drafts. AI agents and automated pipelines MUST NOT sign Track 2 legal human attestations (Matterhorn human checkpoints require verified human review).",
+      "authentication": {
+        "scheme": "Bearer",
+        "header": "Authorization",
+        "envVar": "WCAGDOC_API_KEY",
+        "keyPrefixes": {
+          "p4a_live_": "Production Organization API key consuming organization page credits.",
+          "p4a_test_": "Zero-credit CI and AI agent sandbox test key (sandbox_test_mode=true; runs full verification pipeline without debiting live credits)."
+        }
+      },
+      "tools": [
+        {
+          "name": "xray_diagnose_pdf",
+          "title": "Free X-Ray PDF Accessibility Diagnostic",
+          "description": "Run a zero-cost, immediate-shred 4-Gate Fake-Green PDF diagnostic (veraPDF PDF/UA-1, WCAG 1.4.3 pixel contrast, forensic MCID coverage, and preflight firewall checks). Auto-samples first 15 pages for >15-page documents.",
+          "readOnlyHint": true
+        },
+        {
+          "name": "remediate_pdf",
+          "title": "Remediate Single PDF to PDF/UA-1 & WCAG 2.2 AA",
+          "description": "Submit a PDF for 4-Gate PDF/UA-1 & WCAG 2.2 AA remediation under a target compliance profile (EU_BFSG_EAA_2025, FR_RGAA_4_1, US_ADA_TITLE_II_2026, PAC_2026_STRICT, HIGHER_ED_LMS_FAST) with optional WCAG 1.4.3 auto_fix_contrast and Track 1 Machine-Verified Draft release.",
+          "readOnlyHint": false
+        },
+        {
+          "name": "get_job_status",
+          "title": "Poll Remediation Job Status & 4-Gate Telemetry",
+          "description": "Poll live job state (QUEUED, PERCEIVING, COMPILING, DRAFT_READY, BLOCKED_FIREWALL, FAILED, SHREDDED) and 4-Gate telemetry (veraPDF, pixel contrast, MCID coverage, visual SSIM, dual PDF/A-3b ZUGFeRD status) without webhooks.",
+          "readOnlyHint": true
+        },
+        {
+          "name": "export_lms_html",
+          "title": "Export Clean LMS HTML5 Fragment",
+          "description": "Export a semantic, WCAG 2.2 AA clean HTML5 fragment (<article class=\"p4a-lms-doc\">) ready for direct paste into Canvas, Blackboard, Moodle, or Brightspace.",
+          "readOnlyHint": true
+        },
+        {
+          "name": "batch_submit",
+          "title": "Submit Multi-PDF Remediation Batch",
+          "description": "Submit multiple PDFs as an atomic batch with deterministic Idempotency-Key support under a shared compliance profile.",
+          "readOnlyHint": false
+        },
+        {
+          "name": "batch_status",
+          "title": "Poll Multi-PDF Batch Progress & Per-Item Gates",
+          "description": "Poll batch status (QUEUED, PROCESSING, COMPLETED, COMPLETED_WITH_ERRORS, FAILED, SHREDDED), per-file 4-Gate summaries, and bundle.zip / summary.csv readiness.",
+          "readOnlyHint": true
+        },
+        {
+          "name": "shred_job_zdr",
+          "title": "Immediate Volatile-RAM ZDR Shred & HMAC Receipt",
+          "description": "Immediately overwrite, fsync, unlink, and RAM-evict all ephemeral volatile-RAM tmpfs job artifacts (0 Bytes stored) and return a signed HMAC-SHA256 p4a-zdr-shred-v1 cryptographic shred receipt.",
+          "destructiveHint": true
+        },
+        {
+          "name": "get_account_balance",
+          "title": "Inspect Account Page-Credit Balance & Sandbox Mode",
+          "description": "Inspect plan_id, total_available_pages, credit buckets, overage settings, effective_available_with_overage, and sandbox_test_mode (true when authenticated with p4a_test_*).",
+          "readOnlyHint": true
+        }
+      ]
+    }
+  }
+}

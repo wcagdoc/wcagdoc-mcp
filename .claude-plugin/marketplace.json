@@ -1,0 +1,32 @@
+{
+  "name": "wcagdoc-marketplace",
+  "owner": {
+    "name": "WCAGDoc Studio",
+    "email": "support@wcagdoc.com",
+    "url": "https://wcagdoc.com"
+  },
+  "metadata": {
+    "description": "Official WCAGDoc Studio Claude Code plugin marketplace for verified PDF/UA-1, WCAG 2.2 AA, BFSG, RGAA 4.1.2, and ADA Title II remediation (Cloudflare Global Edge + US-West Volatile-RAM Zero-Retention; Self-Hosted Customer-VPC Docker available).",
+    "version": "3.7.0"
+  },
+  "plugins": [
+    {
+      "name": "wcagdoc",
+      "source": "./",
+      "description": "Connect Claude Code to WCAGDoc Studio over Streamable HTTP (https://wcagdoc.com/mcp) using WCAGDOC_API_KEY (p4a_live_* or zero-credit p4a_test_*). Exposes 8 tools for Free X-Ray diagnostics, PDF/UA-1 remediation, LMS HTML export, batch processing, ZDR HMAC shredding, and credit balance checks.",
+      "version": "3.7.0",
+      "license": "MIT",
+      "category": "accessibility",
+      "homepage": "https://wcagdoc.com",
+      "mcpServers": {
+        "wcagdoc": {
+          "type": "http",
+          "url": "https://wcagdoc.com/mcp",
+          "headers": {
+            "Authorization": "Bearer ${WCAGDOC_API_KEY}"
+          }
+        }
+      }
+    }
+  ]
+}

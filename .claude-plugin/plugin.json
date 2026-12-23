@@ -1,0 +1,35 @@
+{
+  "name": "wcagdoc",
+  "version": "3.7.0",
+  "description": "WCAGDoc Studio remote Streamable HTTP MCP plugin — PDF/UA-1, WCAG 2.2 AA, BFSG, RGAA 4.1.2, and ADA Title II PDF remediation with Cloudflare Global Edge (TLS 1.3) + US-West volatile-RAM tmpfs zero-data-retention (0 Bytes stored, <=30m shred; Self-Hosted Customer-VPC Docker available) and HMAC shred receipts.",
+  "author": {
+    "name": "WCAGDoc Studio",
+    "email": "support@wcagdoc.com",
+    "url": "https://wcagdoc.com"
+  },
+  "homepage": "https://wcagdoc.com",
+  "repository": "https://github.com/Re-Min/wcagdoc-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "pdf-ua",
+    "wcag",
+    "accessibility",
+    "bfsg",
+    "rgaa",
+    "ada",
+    "lms",
+    "volatile-ram-zdr",
+    "self-hosted-vpc",
+    "zero-data-retention"
+  ],
+  "mcpServers": {
+    "wcagdoc": {
+      "type": "http",
+      "url": "https://wcagdoc.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WCAGDOC_API_KEY}"
+      }
+    }
+  }
+}

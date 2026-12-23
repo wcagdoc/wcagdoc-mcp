@@ -1,0 +1,23 @@
+{
+  "name": "wcagdoc",
+  "version": "3.7.0",
+  "description": "WCAGDoc Studio remote Streamable HTTP MCP extension for PDF/UA-1, WCAG 2.2 AA, BFSG, RGAA 4.1.2, and ADA Title II remediation with Cloudflare Global Edge (TLS 1.3) + US-West volatile-RAM tmpfs zero-data-retention (0 Bytes stored, <=30m shred; Self-Hosted Customer-VPC Docker available).",
+  "contextFileName": "llms-install.md",
+  "mcpServers": {
+    "wcagdoc": {
+      "httpUrl": "https://wcagdoc.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WCAGDOC_API_KEY}"
+      },
+      "trust": false
+    }
+  },
+  "settings": [
+    {
+      "name": "WCAGDoc API Key",
+      "description": "WCAGDoc Studio Bearer API key (p4a_live_... for production credits, or p4a_test_... for zero-credit CI & agent sandbox mode).",
+      "envVar": "WCAGDOC_API_KEY",
+      "sensitive": true
+    }
+  ]
+}
