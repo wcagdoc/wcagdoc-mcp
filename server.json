@@ -3,7 +3,7 @@
   "name": "com.wcagdoc/wcagdoc",
   "title": "WCAGDoc Studio MCP Server",
   "description": "Verified PDF/UA-1, WCAG 2.2 AA, ADA & BFSG PDF remediation & Free X-Ray with volatile-RAM ZDR.",
-  "version": "3.7.1",
+  "version": "5.0.0",
   "websiteUrl": "https://wcagdoc.com",
   "repository": {
     "url": "https://github.com/wcagdoc/wcagdoc-mcp",
