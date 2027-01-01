@@ -54,5 +54,7 @@ See [`llms-install.md`](./llms-install.md) for copy-paste configuration blocks f
 ## Glama MCP Directory
 
 [![WCAGDoc Studio MCP server](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp/badges/card.svg)](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wcagdoc-wcagdoc-mcp-d31806f3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wcagdoc-wcagdoc-mcp-d31806f3)
+
 
 Inspect all 8 tools, view quality metadata, or test the remote Streamable HTTP server online via [Glama MCP Directory](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp).
