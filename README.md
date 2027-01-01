@@ -50,3 +50,9 @@ WCAGDoc Studio enforces a strict two-track legal separation:
 ## Quick Setup
 
 See [`llms-install.md`](./llms-install.md) for copy-paste configuration blocks for Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and Gemini CLI, or visit [https://wcagdoc.com/api/v1/docs](https://wcagdoc.com/api/v1/docs).
+
+## Glama MCP Directory
+
+[![WCAGDoc Studio MCP server](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp/badges/card.svg)](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp)
+
+Inspect all 8 tools, view quality metadata, or test the remote Streamable HTTP server online via [Glama MCP Directory](https://glama.ai/mcp/servers/Re-Min/wcagdoc-mcp).
